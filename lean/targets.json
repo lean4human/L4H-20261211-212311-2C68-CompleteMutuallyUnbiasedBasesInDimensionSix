@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-212311-2C68-CompleteMutuallyUnbiasedBasesInDimensionSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the complex Hilbert space $\\mathbb{C}^6$ admit a complete set of seven mutually unbiased orthonormal bases?",
+          "title": "Do complete sets of mutually unbiased bases exist in dimension six?",
+          "value": "A resolution would decide whether complex dimension six admits a full family of pairwise mutually unbiased orthonormal bases. Six is the smallest dimension greater than one that is not a prime power."
+        },
+        "zh": {
+          "statement": "复希尔伯特空间 $\\mathbb{C}^6$ 中是否存在七组两两互无偏的标准正交基？",
+          "title": "六维复空间是否存在完备互无偏基？",
+          "value": "解答将确定六维复空间能否容纳由七组两两互无偏的标准正交基组成的完备族。六是大于一且不是素数幂的最小维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Markus Grassl (author of the cited 2004 account)"
+        ],
+        "locator": "Section One, page one, final paragraph of the introduction.",
+        "path": "README.md",
+        "prior_credit": "Markus Grassl recorded this question as open in June 2004. The cited sources leave the original proposer and proposal date undetermined. Grassl separately credits Gerhard Zauner with the conjecture that at most three bases can be mutually unbiased in dimension six. Iosue, Mooney, Ehrenberg, and Gorshkov revisit the seven-basis question. Their definition cites Klappenecker and Rotteler, and its footnote credits Matolcsi and Weiner for the implication from cardinality and pairwise overlaps to the design condition. Their toric characterization cites Iosue, Sharma, Gullans, and Albert.",
+        "revision": "b7ce1cec7fdef87a9acb7a4ce3301af662c35c31",
+        "sha256": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a"
+      },
+      "state": "preparing",
+      "target_digest": "aed562fb9fa8b76518cfb09e55ef1b32bfa832fae94e41d7b0e2676fc784b7f7"
+    }
+  }
 }
