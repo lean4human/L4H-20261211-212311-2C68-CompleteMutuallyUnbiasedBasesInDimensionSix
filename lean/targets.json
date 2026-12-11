@@ -24,6 +24,30 @@
           "value": "解答将确定六维复空间能否容纳由七组两两互无偏的标准正交基组成的完备族。六是大于一且不是素数幂的最小维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal vector labels within one basis impose unit norm. Distinct vector labels there impose orthogonality. Across different bases, both equal and different vector labels impose squared overlap one sixth.",
+        "correspondence": {
+          "conclusion": "The target asks whether a single family of seven such bases exists in six complex dimensions.",
+          "correspondence": "Numbering the seven bases, their six vectors and six coordinates yields the Lean witness. Its two Gram conditions give the converse, since six orthonormal vectors span a six-dimensional space.",
+          "definitions": "The space consists of six complex coordinates with the Hermitian inner product. Each basis is represented by six orthonormal vectors. Cross-basis unbiasedness uses the squared modulus of their inner product.",
+          "hypotheses": "For each basis and every pair of vector indices the Gram entry is the Kronecker delta. For every pair of distinct bases and every pair of vector indices the squared overlap is exactly one sixth.",
+          "reviewer": "site-review-GL26epRisiFpy0LNSUUl0c8I5gK4ok8pU0WASh_BKnk",
+          "scope": "The proposition has one fixed dimension and one family size. Zauner’s conjecture excludes even four bases. Theorem Four dot Four gives an equivalent description using toric designs with a specified overlap, and Proposition Four dot Six excludes the subgroup case.",
+          "source_statement": "Grassl asks in the final paragraph of the 2004 introduction whether a maximal family of seven mutually unbiased bases exists in dimension six. Iosue and coauthors explicitly revisit the same complete-family existence problem in Section Five."
+        },
+        "dependencies": "Grassl Equation Seven and Wootters Section One identify the mutual unbiasedness and completeness conditions. The correspondence also uses finite-dimensional spanning by a full orthonormal family. The Lean target imports Mathlib for complex numbers and finite sums.",
+        "domains": "There are seven basis indices and six vector indices per basis. The coordinates lie in the complex numbers, and squared overlap takes values in the real numbers.",
+        "evidence": {
+          "audit_sha256": "a45d27eb9f172bace0ccdef434201068eb7db1605d2c8c75d7037d0813dc1981",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3937de6b038c8181979e1b61dfdaa5f8fd7c9b3a5e3de752a4c2efa09ade45e"
+        },
+        "nonvacuity": "All three index sets are nonempty. The existential family must meet the Gram conditions on seven whole bases, including overlaps between every distinct pair.",
+        "preparer": "site-publication-b7ce1cec7fdef87a9acb7a4ce3301af662c35c31",
+        "reviewer": "site-review-GL26epRisiFpy0LNSUUl0c8I5gK4ok8pU0WASh_BKnk",
+        "source_sha256": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a",
+        "target_digest": "aed562fb9fa8b76518cfb09e55ef1b32bfa832fae94e41d7b0e2676fc784b7f7"
+      },
       "source": {
         "authors": [
           "Markus Grassl (author of the cited 2004 account)"
@@ -34,7 +58,7 @@
         "revision": "b7ce1cec7fdef87a9acb7a4ce3301af662c35c31",
         "sha256": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aed562fb9fa8b76518cfb09e55ef1b32bfa832fae94e41d7b0e2676fc784b7f7"
     }
   }

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the complex Hilbert space $\\mathbb{C}^6$ admit a complete set of seven mutually unbiased orthonormal bases?",
+      "id": "seven-bases-in-complex-dimension-six",
+      "lean_fragment": "∃ vectors : Fin 7 → Fin 6 → Fin 6 → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the usual Hermitian inner product $\\langle x,y\\rangle=\\sum_{k=1}^{6}\\overline{x_k}y_k$ on $\\mathbb{C}^6$.",
+      "id": "hermitian-overlap",
+      "lean_fragment": "let overlap (b c : Fin 7) (i j : Fin 6) : ℂ :=\n      Finset.sum Finset.univ (fun k : Fin 6 => star (vectors b i k) * vectors c j k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $b$ and all $i,j$, orthonormality means $\\langle u_{b,i},u_{b,j}\\rangle=\\delta_{ij}$, where $\\delta_{ij}$ is one for equal indices and zero otherwise.",
+      "id": "orthonormality-within-each-basis",
+      "lean_fragment": "(∀ (b : Fin 7) (i j : Fin 6),\n      overlap b b i j = (if i = j then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair $b\\ne c$ and every $i,j$, mutual unbiasedness means\n$$\n\\left|\\langle u_{b,i},u_{c,j}\\rangle\\right|^2=\\frac{1}{6}.\n$$",
+      "id": "mutual-unbiasedness-between-distinct-bases",
+      "lean_fragment": "(∀ (b c : Fin 7) (i j : Fin 6), b ≠ c →\n      Complex.normSq (overlap b c i j) = (1 : ℝ) / 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7ce1cec7fdef87a9acb7a4ce3301af662c35c31",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of all seven bases by complex coordinates, the usual Hermitian inner product, orthonormality within each basis and a squared overlap of one sixth across every pair of distinct bases.",
+      "credit": "Markus Grassl explicitly recorded the seven-basis question as open in June 2004, and the cited record leaves its first proposer and proposal date undetermined. William K. Wootters defines completeness and discusses dimension six. Gerhard Zauner is credited with the stronger four-basis conjecture. Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg and Alexey V. Gorshkov later restate the seven-basis question and give its toric-design context.",
+      "motivation": "This question asks whether seven mutually unbiased orthonormal bases exist in complex dimension six, the smallest dimension greater than one that is not a prime power. A complete family permits state determination by orthogonal measurements.",
+      "statement": "Does the complex Hilbert space $\\mathbb{C}^6$ admit a complete set of seven mutually unbiased orthonormal bases?",
+      "title": "Do complete sets of mutually unbiased bases exist in dimension six?"
+    },
+    "zh": {
+      "contribution": "目标用复坐标与通常的厄米内积表述七基同时存在，要求各基内部标准正交，并要求任意两组不同基的任意向量对内积模平方等于六分之一。",
+      "credit": "Markus Grassl 于二〇〇四年六月明确记载七基问题仍开放。所引原文尚未确立最早提出者与提出年份。William K. Wootters 定义完备基族并讨论六维情形。更强的四基猜想归于 Gerhard Zauner。Joseph T. Iosue、T. C. Mooney、Adam Ehrenberg 和 Alexey V. Gorshkov 后来重述七基问题，并给出环面设计背景。",
+      "motivation": "本题问六维复空间能否容纳七组两两互无偏的标准正交基。六是大于一且不是素数幂的最小维数。这样的完备基族可用于通过正交测量确定量子态。",
+      "statement": "复希尔伯特空间 $\\mathbb{C}^6$ 中是否存在七组两两互无偏的标准正交基？",
+      "title": "六维复空间是否存在完备互无偏基？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-212311-2C68-CompleteMutuallyUnbiasedBasesInDimensionSix",
+  "review_scope": {
+    "boundary_cases": "Equal vector labels within one basis impose unit norm. Distinct vector labels there impose orthogonality. Across different bases, both equal and different vector labels impose squared overlap one sixth.",
+    "correspondence": {
+      "conclusion": "The target asks whether a single family of seven such bases exists in six complex dimensions.",
+      "correspondence": "Numbering the seven bases, their six vectors and six coordinates yields the Lean witness. Its two Gram conditions give the converse, since six orthonormal vectors span a six-dimensional space.",
+      "definitions": "The space consists of six complex coordinates with the Hermitian inner product. Each basis is represented by six orthonormal vectors. Cross-basis unbiasedness uses the squared modulus of their inner product.",
+      "hypotheses": "For each basis and every pair of vector indices the Gram entry is the Kronecker delta. For every pair of distinct bases and every pair of vector indices the squared overlap is exactly one sixth.",
+      "reviewer": "site-review-GL26epRisiFpy0LNSUUl0c8I5gK4ok8pU0WASh_BKnk",
+      "scope": "The proposition has one fixed dimension and one family size. Zauner’s conjecture excludes even four bases. Theorem Four dot Four gives an equivalent description using toric designs with a specified overlap, and Proposition Four dot Six excludes the subgroup case.",
+      "source_statement": "Grassl asks in the final paragraph of the 2004 introduction whether a maximal family of seven mutually unbiased bases exists in dimension six. Iosue and coauthors explicitly revisit the same complete-family existence problem in Section Five."
+    },
+    "dependencies": "Grassl Equation Seven and Wootters Section One identify the mutual unbiasedness and completeness conditions. The correspondence also uses finite-dimensional spanning by a full orthonormal family. The Lean target imports Mathlib for complex numbers and finite sums.",
+    "domains": "There are seven basis indices and six vector indices per basis. The coordinates lie in the complex numbers, and squared overlap takes values in the real numbers.",
+    "nonvacuity": "All three index sets are nonempty. The existential family must meet the Gram conditions on seven whole bases, including overlaps between every distinct pair.",
+    "preparer": "site-publication-b7ce1cec7fdef87a9acb7a4ce3301af662c35c31",
+    "reviewer": "site-review-GL26epRisiFpy0LNSUUl0c8I5gK4ok8pU0WASh_BKnk",
+    "source_sha256": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a",
+    "target_digest": "aed562fb9fa8b76518cfb09e55ef1b32bfa832fae94e41d7b0e2676fc784b7f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Markus Grassl (author of the cited 2004 account)"
+    ],
+    "locator": "Section One, page one, final paragraph of the introduction.",
+    "path": "README.md",
+    "prior_credit": "Markus Grassl recorded this question as open in June 2004. The cited sources leave the original proposer and proposal date undetermined. Grassl separately credits Gerhard Zauner with the conjecture that at most three bases can be mutually unbiased in dimension six. Iosue, Mooney, Ehrenberg, and Gorshkov revisit the seven-basis question. Their definition cites Klappenecker and Rotteler, and its footnote credits Matolcsi and Weiner for the implication from cardinality and pairwise overlaps to the design condition. Their toric characterization cites Iosue, Sharma, Gullans, and Albert.",
+    "revision": "b7ce1cec7fdef87a9acb7a4ce3301af662c35c31",
+    "sha256": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a"
+  },
+  "source_digest": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a",
+  "sources": {
+    "README.md": {
+      "sha256": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ vectors : Fin 7 → Fin 6 → Fin 6 → ℂ,\n    let overlap (b c : Fin 7) (i j : Fin 6) : ℂ :=\n      Finset.sum Finset.univ (fun k : Fin 6 => star (vectors b i k) * vectors c j k)\n    (∀ (b : Fin 7) (i j : Fin 6),\n      overlap b b i j = (if i = j then 1 else 0)) ∧\n    (∀ (b c : Fin 7) (i j : Fin 6), b ≠ c →\n      Complex.normSq (overlap b c i j) = (1 : ℝ) / 6)\n",
+    "state": "preparing",
+    "target_digest": "aed562fb9fa8b76518cfb09e55ef1b32bfa832fae94e41d7b0e2676fc784b7f7"
+  },
+  "target_id": "proposition"
+}
