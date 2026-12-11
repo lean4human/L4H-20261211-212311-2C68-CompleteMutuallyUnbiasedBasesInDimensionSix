@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A basis has exactly six vectors. Six orthonormal vectors in a complex vector space of dimension six are linearly independent and span by the dimension formula.",
+      "clause": "seven-bases-in-complex-dimension-six",
+      "conclusion": "The proposition asserts existence of a complete family. An affirmative witness must furnish all seven bases together.",
+      "definitions": "Complex coordinate tuples of length six model the Hilbert space in the question. A complete family in this dimension has seven orthonormal bases.",
+      "dependencies": "Grassl states the seven-basis question in the introduction and gives the dimension-plus-one bound in Section Four. Wootters defines completeness in Section One.",
+      "hypotheses": "Dimension six and the complex scalar field are fixed. The family must satisfy both the within-basis Gram condition and the cross-basis overlap condition.",
+      "nonvacuity": "The fixed index sets contain seven basis labels and six vector labels. The conjunction imposes simultaneous conditions on every member of the family.",
+      "quantifiers": "One existential quantifier chooses the entire family simultaneously. The three finite index sets represent the basis label, vector label and coordinate, respectively.",
+      "scope_and_credit": "Grassl explicitly records the seven-basis question in 2004. The original proposer and first proposal date remain undetermined in the cited record.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal labels are allowed in the definition. A vector paired with itself gives the sum of the squared moduli of its six coordinates.",
+      "clause": "hermitian-overlap",
+      "conclusion": "The Lean overlap returns the complex scalar given by the displayed coordinate formula and is used in both Gram conditions.",
+      "definitions": "Complex star conjugates the coordinate of the first vector. The summand multiplies that conjugate by the corresponding coordinate of the second vector.",
+      "dependencies": "The coordinate formula instantiates the inner product used in Grassl Equation Seven and in the definition of mutual unbiasedness in Wootters Section One.",
+      "hypotheses": "Each vector lies in the same six-dimensional complex coordinate space with the usual Hermitian inner product. The overlap function is defined for equal and distinct basis labels.",
+      "nonvacuity": "The sum has six terms, and every coordinate contributes to the overlap. The local definition imposes no extra restriction on the family.",
+      "quantifiers": "The local function takes any two basis indices and any two vector indices. The finite sum runs over all six coordinate indices.",
+      "scope_and_credit": "The conjugate-first coordinate convention spells out the usual Hermitian product for the existing question recorded by Grassl.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vector indices enforce unit norm. Distinct vector indices enforce zero inner product. Both types of pairs exist among six vectors.",
+      "clause": "orthonormality-within-each-basis",
+      "conclusion": "Every within-basis Gram matrix is the identity, so the vectors have unit norm and are orthogonal in pairs.",
+      "definitions": "The expression that is one for equal indices and zero otherwise is the Kronecker delta. The two identical basis indices specify a Gram entry within that basis.",
+      "dependencies": "Grassl Section Four specifies orthonormal bases before Equation Seven. Orthonormality gives linear independence, and six such vectors span the ambient space.",
+      "hypotheses": "The within-basis overlap uses the Hermitian product on six complex coordinates. The condition covers all vector pairs in that basis.",
+      "nonvacuity": "Every basis must have all six unit vectors. A zero vector or two copies of the same vector would violate the Gram condition.",
+      "quantifiers": "For each of the seven bases, both vector indices independently range over the same six labels.",
+      "scope_and_credit": "The exact Gram equality expresses the standard orthonormal basis premise of Grassl Section Four. Iosue and coauthors Definition Four dot Three uses its projective counterpart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal basis labels use the within-basis condition. Equal vector labels in different bases remain subject to the same one-sixth equality.",
+      "clause": "mutual-unbiasedness-between-distinct-bases",
+      "conclusion": "All cross-basis squared moduli equal one sixth. Together with the identity Gram matrices, this makes the bases pairwise mutually unbiased.",
+      "definitions": "Complex norm square is the squared modulus of the complex overlap. The right-hand side is one sixth in the real numbers.",
+      "dependencies": "Grassl Equation Seven gives the squared overlap of one over the dimension for distinct bases. Wootters Section One states the condition for every pair of vector indices.",
+      "hypotheses": "The sole guard on this conjunct is inequality of the basis labels. The vector labels are free to agree across different bases.",
+      "nonvacuity": "There are distinct basis labels in the seven-element index set, and each ordered distinct pair has thirty-six tested overlaps.",
+      "quantifiers": "The four indices are universally quantified. For every pair of distinct basis labels, every one of the thirty-six cross-basis vector pairs is covered.",
+      "scope_and_credit": "Iosue and coauthors restate the existence question and give an equivalent toric characterization. The authors credit Appendix F of Iosue, Sharma, Gullans, and Albert for that relationship.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3937de6b038c8181979e1b61dfdaa5f8fd7c9b3a5e3de752a4c2efa09ade45e",
+  "repository": "lean4human/L4H-20261211-212311-2C68-CompleteMutuallyUnbiasedBasesInDimensionSix",
+  "reviewer_operation": "site-review-GL26epRisiFpy0LNSUUl0c8I5gK4ok8pU0WASh_BKnk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Grassl’s introduction explicitly poses existence of seven mutually unbiased bases in dimension six. His Section Four and Equation Seven specify orthonormal bases and the squared-overlap rule, which agrees with Wootters’s definition of completeness. The Lean witness and its two conjuncts cover the family size, ambient complex dimensions, Hermitian product, all within-basis pairs and all cross-basis pairs. The seven-basis question is restated in the 2024 paper. Its toric equivalence and subgroup obstruction provide context for exactly this scope.",
+  "source_digest": "63020fa55dfbcf2f8a94869cd4d3909029ce9bda73eddbf9d2a526748423d72a",
+  "target_id": "proposition"
+}
